@@ -12,6 +12,8 @@ const photoDescription = document.querySelector("#photo-description");
 const resultMessage = document.querySelector("#result-message");
 const detected = document.querySelector("#detected");
 const recommendations = document.querySelector("#recommendations");
+const cardTemplateElement = document.querySelector("#book-card-template");
+const cardTemplate = Handlebars.compile(cardTemplateElement.innerHTML);
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -136,66 +138,25 @@ function fillCards(container, books, includeReason) {
     return;
   }
   for (const book of books) {
-    container.appendChild(bookCard(book, includeReason));
+    container.insertAdjacentHTML("beforeend", bookCard(book, includeReason));
   }
 }
 
 function bookCard(book, includeReason) {
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const cover = document.createElement("div");
-  cover.className = "cover";
-  if (isSafeUrl(book.cover_url)) {
-    const image = document.createElement("img");
-    image.alt = book.title ? `Cover of ${book.title}` : "Book cover";
-    image.src = book.cover_url;
-    cover.appendChild(image);
-  } else {
-    cover.textContent = "No cover";
-  }
-
-  const body = document.createElement("div");
-  body.className = "card-body";
-
-  const title = document.createElement("h3");
-  title.textContent = book.title || "Title not readable";
-  body.appendChild(title);
-
-  const author = document.createElement("p");
-  author.className = "author";
-  author.textContent = book.author || "Author not listed";
-  body.appendChild(author);
-
-  if (includeReason) {
-    const reason = document.createElement("p");
-    reason.className = "reason";
-    reason.textContent = book.reason || "";
-    body.appendChild(reason);
-    if (book.based_on) {
-      const basedOn = document.createElement("p");
-      basedOn.className = "meta";
-      basedOn.textContent = `Based on ${book.based_on}`;
-      body.appendChild(basedOn);
-    }
-  } else if (book.visible_text) {
-    const visible = document.createElement("p");
-    visible.className = "meta";
-    visible.textContent = book.visible_text;
-    body.appendChild(visible);
-  }
-
-  if (isSafeUrl(book.open_library_url)) {
-    const link = document.createElement("a");
-    link.href = book.open_library_url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "View on Open Library";
-    body.appendChild(link);
-  }
-
-  card.append(cover, body);
-  return card;
+  const title = book.title || "Title not readable";
+  const coverUrl = isSafeUrl(book.cover_url) ? book.cover_url : "";
+  const openLibraryUrl = isSafeUrl(book.open_library_url) ? book.open_library_url : "";
+  return cardTemplate({
+    safeCoverUrl: coverUrl,
+    coverAlt: title ? `Cover of ${title}` : "Book cover",
+    title,
+    author: book.author || "Author not listed",
+    includeReason,
+    reason: book.reason || "",
+    basedOn: book.based_on || "",
+    visibleText: book.visible_text || "",
+    safeOpenLibraryUrl: openLibraryUrl,
+  });
 }
 
 function isSafeUrl(value) {

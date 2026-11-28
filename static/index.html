@@ -44,6 +44,32 @@
       <div id="recommendations" class="card-grid"></div>
     </section>
   </main>
-  <script src="/static/app.js"></script>
+
+  <script id="book-card-template" type="text/x-handlebars-template">
+    <article class="card">
+      <div class="cover">
+        {{#if safeCoverUrl}}
+          <img src="{{safeCoverUrl}}" alt="{{coverAlt}}" loading="lazy">
+        {{else}}
+          <span class="cover-placeholder">No cover</span>
+        {{/if}}
+      </div>
+      <div class="card-body">
+        <h3>{{title}}</h3>
+        <p class="author">{{author}}</p>
+        {{#if includeReason}}
+          {{#if reason}}<p class="reason">{{reason}}</p>{{/if}}
+          {{#if basedOn}}<p class="meta">Based on {{basedOn}}</p>{{/if}}
+        {{else}}
+          {{#if visibleText}}<p class="meta">{{visibleText}}</p>{{/if}}
+        {{/if}}
+        {{#if safeOpenLibraryUrl}}
+          <a href="{{safeOpenLibraryUrl}}" target="_blank" rel="noopener noreferrer">View on Open Library</a>
+        {{/if}}
+      </div>
+    </article>
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
 </body>
 </html>

@@ -27,6 +27,8 @@ To run in the background, use `docker compose up --build -d`. Stop the service w
 
 `.env` is gitignored and is read by Docker Compose. `GROQ_MODEL` defaults to `qwen/qwen3.8-27b`, which accepts images and is on Groq's free tier.
 
+The result cards are rendered with Handlebars.js 4.7.8 from cdnjs, so the browser needs access to cdnjs to load the card template renderer.
+
 ## Local Python setup
 
 Docker is the recommended way to run the server. A local virtual environment is not required.
