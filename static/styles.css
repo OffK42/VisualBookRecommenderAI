@@ -172,8 +172,8 @@ button:disabled {
 }
 
 .card {
-  display: grid;
-  grid-template-rows: 220px auto;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   background: var(--card);
@@ -185,6 +185,7 @@ button:disabled {
 .cover {
   display: grid;
   place-items: center;
+  flex: 0 0 220px;
   min-width: 0;
   height: 220px;
   overflow: hidden;
@@ -202,6 +203,7 @@ button:disabled {
 
 .card-body {
   display: grid;
+  flex: 0 0 auto;
   align-content: start;
   gap: 0.35rem;
   min-width: 0;
