@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Book Recommender</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="eyebrow">From a photo of your shelf</p>
+      <h1>Visual Book Recommender</h1>
+      <p class="lede">
+        Upload one picture of any number of books. The app reads the covers and spines,
+        then suggests related books that match a real title on Open Library.
+      </p>
+    </header>
+
+    <form id="upload-form" class="uploader">
+      <label id="dropzone" class="dropzone" for="image-input">
+        <span class="dropzone-title">Drop a photo here, or choose a file</span>
+        <span class="dropzone-hint">JPEG, PNG, or WebP, up to 4 MB</span>
+        <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <div id="preview" class="preview" hidden>
+        <img id="preview-image" alt="Selected book photo">
+        <p id="preview-name"></p>
+      </div>
+      <button id="submit-button" type="submit" disabled>Get recommendations</button>
+    </form>
+
+    <p id="status" class="status" role="status" hidden>Reading the photo and looking up recommendations…</p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="results" class="results" hidden>
+      <p id="photo-description" class="photo-description" hidden></p>
+      <p id="result-message" class="result-message" hidden></p>
+
+      <h2>Books in the photo</h2>
+      <div id="detected" class="card-grid"></div>
+
+      <h2>Recommendations</h2>
+      <div id="recommendations" class="card-grid"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
