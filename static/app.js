@@ -8,7 +8,6 @@ const submitButton = document.querySelector("#submit-button");
 const status = document.querySelector("#status");
 const errorBox = document.querySelector("#error");
 const results = document.querySelector("#results");
-const photoDescription = document.querySelector("#photo-description");
 const resultMessage = document.querySelector("#result-message");
 const detected = document.querySelector("#detected");
 const recommendations = document.querySelector("#recommendations");
@@ -116,8 +115,6 @@ function fileProblem(file) {
 }
 
 function renderResults(payload) {
-  photoDescription.textContent = payload.photo_description || "";
-  photoDescription.hidden = !payload.photo_description;
   resultMessage.textContent = payload.message || "";
   resultMessage.hidden = !payload.message;
 
