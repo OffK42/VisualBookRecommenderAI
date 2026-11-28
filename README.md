@@ -4,29 +4,32 @@ Upload one photo of any number of books and get related titles back. A Groq visi
 
 The Groq API key stays on the server. The page never calls Groq or Open Library directly.
 
-## Setup
+## Setup with Docker
 
-1. Create a free API key at [console.groq.com/keys](https://console.groq.com/keys). No payment is required.
-2. Copy the example environment file and paste the key into it:
-
-   ```bash
-   copy .env.example .env
-   ```
-
-   On macOS or Linux, use `cp .env.example .env`.
-3. Create a virtual environment, install dependencies, and start the app:
+1. Install Docker with Docker Compose.
+2. Create a local environment file and paste in your Groq API key:
 
    ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   uvicorn app.main:app --reload
+   cp .env.example .env
    ```
 
-   On macOS or Linux, activate with `source .venv/bin/activate`.
+   On Windows, use `copy .env.example .env`.
+
+3. Build and start the app:
+
+   ```bash
+   docker compose up --build
+   ```
+
 4. Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-`.env` is gitignored. `GROQ_MODEL` defaults to `qwen/qwen3.8-27b`, which accepts images and is on Groq's free tier.
+To run in the background, use `docker compose up --build -d`. Stop the service with `docker compose down`.
+
+`.env` is gitignored and is read by Docker Compose. `GROQ_MODEL` defaults to `qwen/qwen3.8-27b`, which accepts images and is on Groq's free tier.
+
+## Local Python setup
+
+Docker is the recommended way to run the server. A local virtual environment is not required.
 
 ## API
 
