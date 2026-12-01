@@ -1,3 +1,5 @@
+# CSCI 4830 Final Project
+
 # Visual Book Recommender
 
 Upload one photo of any number of books and get related titles back. A Groq vision model reads the covers and spines. A second Groq call suggests related books and a short reason for each one. Open Library keeps only suggestions that match a real title, and supplies the cover and link.
